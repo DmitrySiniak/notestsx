@@ -3,7 +3,7 @@ import NoteCard from "./NoteCard";
 
 interface Props {
   notes: Note[];
-  onDelete: (id: number) => void;
+  onDelete: (id: string) => void;
 }
 
 function NoteList({ notes, onDelete }: Props) {

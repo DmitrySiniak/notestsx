@@ -2,7 +2,7 @@ import type { Note } from "./types";
 
 interface Props {
   note: Note;
-  onDelete: (id: number) => void;
+  onDelete: (id: string) => void;
 }
 
 export default function NoteCard({ note, onDelete }: Props) {

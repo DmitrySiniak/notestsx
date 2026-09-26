@@ -36,12 +36,12 @@ export default function CreateNoteForm({ onSubmit }: Props) {
     if (hasError) return;
 
     const note: Note = {
-      id: Date.now(),
+      id: Date.now().toString(),
       title: title.trim(),
       content: content,
       createdAt: new Date(),
       hidden: isHidden,
-      tags: tags,
+      tags: currentTags,
     };
 
     onSubmit(note);
