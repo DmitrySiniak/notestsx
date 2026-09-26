@@ -3,6 +3,7 @@ import type { Note, NoteDTO } from "./types";
 import CreateNoteForm from "./CreateNoteForm";
 import NoteList from "./NoteList";
 import { mapNoteFromDTO } from "./utils";
+import styles from "./App.module.css";
 
 export default function App() {
   const [notes, setNotes] = useState<Note[]>([]);
@@ -35,10 +36,10 @@ export default function App() {
   }
 
   return (
-    <>
-      <h1>Notes</h1>
+    <div className={styles.app}>
+      <h1 className={styles.title}>Notes</h1>
       <CreateNoteForm onSubmit={handleSubmit} />
       <NoteList notes={notes} onDelete={handleDelete} />
-    </>
+    </div>
   );
 }

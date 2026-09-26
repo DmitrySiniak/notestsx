@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Note } from "./types";
+import styles from "./CreateNoteForm.module.css";
 
 interface Props {
   onSubmit: (note: Note) => void;
@@ -55,34 +56,50 @@ export default function CreateNoteForm({ onSubmit }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit}>
+      <div className={styles.field}>
+        <input
+          className={styles.input}
+          type="text"
+          placeholder="Add title"
+          value={title}
+          onChange={(e) => {
+            setTitle(e.target.value);
+            if (e.target.value.trim()) {
+              setTitleError("");
+            }
+          }}
+        />
+
+        {errorTitle && <p className={styles.error}>{errorTitle}</p>}
+      </div>
+
       <input
+        className={styles.input}
         type="text"
-        placeholder="Add title"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-      />
-
-      {errorTitle && <p>{errorTitle}</p>}
-
-      <input
-        type="textarea"
         placeholder="Add content"
         value={content}
         onChange={(e) => setContent(e.target.value)}
       />
 
-      <input
-        type="text"
-        placeholder="Add tags"
-        value={tags}
-        onChange={(e) => setTags(e.target.value)}
-      />
-
-      {tagsError && <p>{tagsError}</p>}
-
-      <label>
+      <div className={styles.field}>
         <input
+          className={styles.input}
+          type="text"
+          placeholder="Add tags"
+          value={tags}
+          onChange={(e) => {
+            setTags(e.target.value);
+            setTagsError("");
+          }}
+        />
+
+        {tagsError && <p className={styles.error}>{tagsError}</p>}
+      </div>
+
+      <label className={styles.checkboxLabel}>
+        <input
+          className={styles.checkbox}
           type="checkbox"
           checked={isHidden}
           onChange={(e) => setHidden(e.target.checked)}
@@ -90,7 +107,9 @@ export default function CreateNoteForm({ onSubmit }: Props) {
         Hidden
       </label>
 
-      <button type="submit">Add note</button>
+      <button className={styles.button} type="submit">
+        Add note
+      </button>
     </form>
   );
 }
